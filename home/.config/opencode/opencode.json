@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
-  "model": "llama-server/qwen3.8-27b-fast",
+  "model": "llama-server/qwen4-35b-a3b",
   "providers": {
     "llama-server": {
       "name": "Llama-Server",
@@ -11,8 +11,8 @@
         "apiKey": "local"
       },
       "models": {
-        "qwen3.8-27b-fast": {
-          "name": "qwen3.8-27b-fast",
+        "qwen4-35b-a3b": {
+          "name": "qwen4-35b-a3b",
           "variants": [
             {
               "id": "off",
@@ -35,20 +35,20 @@
               "body": {
                 "chat_template_kwargs": {
                   "enable_thinking": true,
-                  "preserve_thinking": false
+                  "preserve_thinking": true
                 }
               }
             },
             {
-              "id": "med",
-              "name": "Balanced (medium)",
+              "id": "high",
+              "name": "Balanced (high)",
               "settings": {
-                "reasoningEffort": "medium"
+                "reasoningEffort": "high"
               },
               "body": {
                 "chat_template_kwargs": {
                   "enable_thinking": true,
-                  "preserve_thinking": false
+                  "preserve_thinking": true
                 }
               }
             },
@@ -61,7 +61,7 @@
               "body": {
                 "chat_template_kwargs": {
                   "enable_thinking": true,
-                  "preserve_thinking": false
+                  "preserve_thinking": true
                 }
               }
             }
@@ -123,15 +123,30 @@
             }
           ]
         },
-        "qwen3.6-35b-a3b": {
-          "name": "qwen3.6-35b-a3b",
+        "muse-glimmer-1.5": {
+          "name": "muse-glimmer-1.5",
           "variants": [
             {
-              "id": "off",
-              "name": "Off",
+              "id": "low",
+              "name": "Fast (low)",
+              "settings": {
+                "reasoningEffort": "low"
+              },
               "body": {
                 "chat_template_kwargs": {
-                  "enable_thinking": false
+                  "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "medium",
+              "name": "Balanced (medium)",
+              "settings": {
+                "reasoningEffort": "medium"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
                 }
               }
             },
@@ -143,8 +158,19 @@
               },
               "body": {
                 "chat_template_kwargs": {
-                  "enable_thinking": true,
-                  "preserve_thinking": true
+                  "reasoning_effort": "high"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "name": "Max Reasoning (xhigh)",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
                 }
               }
             }
@@ -223,6 +249,112 @@
               "body": {
                 "chat_template_kwargs": {
                   "enable_thinking": true
+                }
+              }
+            }
+          ]
+        },
+        "inkling-2-mini-fast": {
+          "name": "inkling-2-mini-fast",
+          "variants": [
+            {
+              "id": "off",
+              "name": "Thinking Disabled",
+              "settings": {
+                "reasoningEffort": "none"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "none"
+                }
+              }
+            },
+            {
+              "id": "low",
+              "name": "Fast (low)",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "med",
+              "name": "Balanced (medium)",
+              "settings": {
+                "reasoningEffort": "medium"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "name": "Max Reasoning (xhigh)",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
+                }
+              }
+            }
+          ]
+        },
+        "inkling-2-mini": {
+          "name": "inkling-2-mini",
+          "variants": [
+            {
+              "id": "off",
+              "name": "Thinking Disabled",
+              "settings": {
+                "reasoningEffort": "none"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "none"
+                }
+              }
+            },
+            {
+              "id": "low",
+              "name": "Fast (low)",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "med",
+              "name": "Balanced (medium)",
+              "settings": {
+                "reasoningEffort": "medium"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "name": "Max Reasoning (xhigh)",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
                 }
               }
             }

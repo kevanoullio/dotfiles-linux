@@ -1,23 +1,58 @@
 {
   "providers": {
     "llama-server": {
-      "baseUrl": "http://localhost:8000/v1",
+      "baseUrl": "http://localhost:8080/v1",
       "api": "openai-completions",
-      "apiKey": "llama-server",
+      "apiKey": "local",
       "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "samplingParams": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "presence_penalty": 0.0
+          },
+          "reasoning": true,
+          "compat": {
+            "supportsDeveloperRole": true,
+            "supportsReasoningEffort": false,
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              },
+              "preserve_thinking": true
+            }
+          },
+          "thinkingLevelMap": {
+            "off": "off",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
         {
           "id": "qwen3.8-27b",
           "reasoning": true,
           "compat": {
             "supportsDeveloperRole": true,
             "supportsReasoningEffort": false,
-            "thinkingFormat": "qwen-chat-template",
+            "thinkingFormat": "chat-template",
             "chatTemplateKwargs": {
               "enable_thinking": {
                 "$var": "thinking.enabled"
               },
               "reasoning_effort": {
-                "$var": "thinking.effort"
+                "$var": "thinking.effort",
+                "omitWhenOff": true
               },
               "preserve_thinking": true
             }
@@ -28,33 +63,43 @@
             "low": "low",
             "medium": "medium",
             "high": null,
-            "xhigh": "xhigh"
+            "xhigh": "xhigh",
+            "max": null
           }
         },
         {
-          "id": "qwen3.6-35b-a3b",
-          "parameters": {
+          "id": "muse-glimmer-1.5",
+          "samplingParams": {
             "temperature": 1.0,
             "top_p": 0.95,
-            "top_k": 20,
-            "presence_penalty": 0.5
+            "top_k": 64,
+            "presence_penalty": 0.0
           },
           "reasoning": true,
           "compat": {
-            "thinkingFormat": "qwen-chat-template"
+            "supportsDeveloperRole": true,
+            "supportsReasoningEffort": false,
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
           },
           "thinkingLevelMap": {
-            "off": "off",
+            "off": null,
             "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "enabled",
-            "xhigh": null
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "xhigh"
           }
         },
         {
           "id": "gemma-4-31b-qat",
-          "parameters": {
+          "samplingParams": {
             "temperature": 1.0,
             "top_k": 64,
             "top_p": 0.95
@@ -69,12 +114,13 @@
             "low": null,
             "medium": null,
             "high": "enabled",
-            "xhigh": null
+            "xhigh": null,
+            "max": null
           }
         },
         {
           "id": "gemma-4-26b-a4b-qat",
-          "parameters": {
+          "samplingParams": {
             "temperature": 1.0,
             "top_k": 64,
             "top_p": 0.95
@@ -89,12 +135,13 @@
             "low": null,
             "medium": null,
             "high": "enabled",
-            "xhigh": null
+            "xhigh": null,
+            "max": null
           }
         },
         {
           "id": "gemma-4-12b-qat",
-          "parameters": {
+          "samplingParams": {
             "temperature": 1.0,
             "top_k": 64,
             "top_p": 0.95
@@ -109,51 +156,54 @@
             "low": null,
             "medium": null,
             "high": "enabled",
-            "xhigh": null
+            "xhigh": null,
+            "max": null
           }
         },
         {
-          "id": "gpt-oss-120b",
-          "parameters": {
-            "temperature": 0.7,
-            "top_p": 0.9,
-            "repeat_penalty": 1.2,
-            "frequency_penalty": 0.25,
-            "presence_penalty": 0.1
-          },
+          "id": "inkling-2-mini-fast",
           "reasoning": true,
           "compat": {
-            "supportsreasoningeffort": true
+            "supportsDeveloperRole": true,
+            "supportsReasoningEffort": false,
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              }
+            }
           },
           "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
+            "off": "none",
+            "minimal": "minimal",
             "low": "low",
             "medium": "medium",
             "high": "high",
-            "xhigh": null
+            "xhigh": "xhigh",
+            "max": "max"
           }
         },
         {
-          "id": "gpt-oss-20b",
-          "parameters": {
-            "temperature": 0.7,
-            "top_p": 0.9,
-            "repeat_penalty": 1.2,
-            "frequency_penalty": 0.25,
-            "presence_penalty": 0.1
-          },
+          "id": "inkling-2-mini",
           "reasoning": true,
           "compat": {
-            "supportsReasoningEffort": true
+            "supportsDeveloperRole": true,
+            "supportsReasoningEffort": false,
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              }
+            }
           },
           "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
+            "off": "none",
+            "minimal": "minimal",
             "low": "low",
             "medium": "medium",
             "high": "high",
-            "xhigh": null
+            "xhigh": "xhigh",
+            "max": "max"
           }
         }
       ]
